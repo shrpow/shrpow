@@ -11,7 +11,7 @@ const delay = (time) => new Promise((resolve) => setTimeout(resolve, time));
 const getRandomInt = (min, max) => Math.random() * (max - min) + min;
 const getRandomColor = () => '#' + Math.floor(Math.random() * 16777215).toString(16)
 const getIpInfo = async () => {
-    resp = await fetch("https://freeipapi.com/api/json");
+    resp = await fetch("https://free.freeipapi.com/api/json");
     resp_json = await resp.json();
     return new IpInfo(
         resp_json.ipAddress,
