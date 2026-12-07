@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flconv — FLP/FST downgrader</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>flconv</h1>
+  <p class="sub">FL Studio 20–26 FLP/FST downgrader. Nothing leaves your browser.</p>
+
+  <div id="drop" tabindex="0">
+    <span id="drop-label">Drop a .flp / .fst here or click to browse</span>
+    <span id="file-info" hidden></span>
+  </div>
+  <input id="file" type="file" accept=".flp,.fst" hidden>
+
+  <form id="form" hidden>
+    <label>Target version
+      <select id="version"></select>
+    </label>
+    <label>Build
+      <select id="build"></select>
+    </label>
+    <button id="convert" type="submit">Convert</button>
+  </form>
+
+  <pre id="log" hidden></pre>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
