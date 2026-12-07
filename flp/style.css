@@ -18,7 +18,7 @@ h1 { margin: 0; font-size: 28px; letter-spacing: 0.04em; }
 #drop.loaded { border-style: solid; border-color: #3a6; }
 #file-info { display: block; margin-top: 8px; color: #8c8; font-size: 13px; }
 
-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-top: 20px; align-items: end; }
+form { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 20px; align-items: end; }
 label { display: grid; gap: 4px; font-size: 13px; color: #aaa; }
 select, button {
   background: #1e1e1e; color: #eee; border: 1px solid #444; border-radius: 8px;

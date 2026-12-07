@@ -5,7 +5,7 @@
 
 const $ = (id) => document.getElementById(id);
 const drop = $('drop'), fileInfo = $('file-info'), fileInput = $('file');
-const form = $('form'), versionSel = $('version'), buildSel = $('build');
+const form = $('form'), versionSel = $('version');
 const convertBtn = $('convert'), log = $('log');
 
 let worker = new Worker('worker.js');
@@ -16,20 +16,19 @@ let current = null; // {name, bytes, info}
 
 // Target versions from the FLEngine 26.2 loader upcaster thresholds
 // (notes/08_version_thresholds.md): only versions that actually change the
-// event encoding. Each entry is one threshold range with a real release as
-// its representative (build 0 = no verified release build). Conversion
-// between targets inside one range is byte-identical.
+// event encoding. Build numbers are irrelevant: no upcaster branch compares
+// the build component, so it is always written as 0.
 const CATALOG = [
-  ['26.2.0', [5708]],
-  ['25.1.6', [4997]],            // threshold 25.1.0..26.2: real release
-  ['24.2.99', [0]],              // threshold: old mixer geometry (master 126)
-  ['21.2.3', [4004]],            // range 21.0..24.2.98: one encoding, popular target
-  ['21.0', [3329]],
-  ['20.9.2', [2963]],            // threshold 20.9.0..20.99: real release
-  ['20.9', [0]],
-  ['20.8', [0]],
-  ['20.7', [0]],
-  ['20.2', [0]],                 // oldest threshold in the 20.x line
+  '26.2.0',
+  '25.1.6',   // threshold 25.1.0..26.2: real release
+  '24.2.99',  // threshold: old mixer geometry (master 126)
+  '21.2.3',   // range 21.0..24.2.98: one encoding, popular target
+  '21.0',
+  '20.9.2',   // threshold 20.9.0..20.99: real release
+  '20.9',
+  '20.8',
+  '20.7',
+  '20.2',     // oldest threshold in the 20.x line
 ];
 
 function call(op, payload) {
@@ -62,15 +61,8 @@ function note(msg, cls = '') {
 function resetLog() { log.hidden = false; log.textContent = ''; log.className = ''; }
 
 function fillCatalog(currentVersion) {
-  versionSel.replaceChildren(...CATALOG.map(([v]) => new Option(v, v)));
-  const refillBuilds = () => {
-    const row = CATALOG.find(([v]) => v === versionSel.value);
-    buildSel.replaceChildren(...(row ? row[1] : []).map((b) => new Option(b, b)));
-  };
-  versionSel.onchange = refillBuilds;
+  versionSel.replaceChildren(...CATALOG.map((v) => new Option(v, v)));
   versionSel.value = currentVersion || '25.1.6';
-  refillBuilds();
-  buildSel.value = String(CATALOG.find(([v]) => v === versionSel.value)?.[1][0] ?? '');
 }
 
 async function loadFile(file) {
@@ -94,7 +86,7 @@ form.onsubmit = async (e) => {
   if (!current || !workerReady) return;
   convertBtn.disabled = true;
   resetLog();
-  const target = targetVersion(versionSel.value, buildSel.value);
+  const target = targetVersion(versionSel.value, '0');
   try {
     note(`Converting to ${target}…`);
     const op = current.info.preset ? 'downgrade' : 'downgrade';
