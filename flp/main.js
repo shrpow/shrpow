@@ -14,22 +14,22 @@ let pending = new Map();
 let reqId = 0;
 let current = null; // {name, bytes, info}
 
-// Official release catalog (build numbers; see notes/03_versions.md —
-// extracted from the reference tool's versions.json, plus 26.2.0 from the
-// user-provided 26.2.0.5708 install). 22/23 are absent: no verified builds.
+// Target versions from the FLEngine 26.2 loader upcaster thresholds
+// (notes/08_version_thresholds.md): only versions that actually change the
+// event encoding. Each entry is one threshold range with a real release as
+// its representative (build 0 = no verified release build). Conversion
+// between targets inside one range is byte-identical.
 const CATALOG = [
-  ['26.2.0', [5708]], ['26.1.7', [5653]], ['26.1.6', [5639]], ['26.1.5', [5618]],
-  ['26.1.4', [5589]], ['26.1.3', [5570]], ['26.1.2', [5557]], ['26.1.1', [5547]],
-  ['26.1', [5530]],
-  ['25.2.5', [5319]], ['25.2.4', [5242]], ['25.2.3', [5171]], ['25.2.2', [5154]],
-  ['25.2.1', [5145]], ['25.2', [5125]], ['25.1.6', [4997]], ['25.1.5', [4976]],
-  ['25.1.4', [4951]], ['25.1.3', [4922]], ['25.1.2', [4896]], ['25.1.1', [4879]],
-  ['25.1', [4868]],
-  ['24.2.2', [4597]], ['24.2.1', [4526]], ['24.2', [4503]], ['24.1.2', [4430, 4394]],
-  ['24.1.1', [4285, 4239, 4234]], ['24.1', [4225]],
-  ['21.2.3', [4004]], ['21.2.2', [3914]], ['21.2.1', [3859]], ['21.2', [3842]],
-  ['21.1.1', [3750]], ['21.1', [3713]], ['21.0.3', [3517]], ['21.0.2', [3399]],
-  ['21.0.1', [3348]], ['21.0', [3329]],
+  ['26.2.0', [5708]],
+  ['25.1.6', [4997]],            // threshold 25.1.0..26.2: real release
+  ['24.2.99', [0]],              // threshold: old mixer geometry (master 126)
+  ['21.2.3', [4004]],            // range 21.0..24.2.98: one encoding, popular target
+  ['21.0', [3329]],
+  ['20.9.2', [2963]],            // threshold 20.9.0..20.99: real release
+  ['20.9', [0]],
+  ['20.8', [0]],
+  ['20.7', [0]],
+  ['20.2', [0]],                 // oldest threshold in the 20.x line
 ];
 
 function call(op, payload) {
